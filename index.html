@@ -3,268 +3,906 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Fylaufi Putri Charisaria Experience</title>
+    <title>Fylaufi & Jodi: Dynamic Duo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <style>
         :root {
-            --bg-color: #0d0d11;
-            --card-bg: #16161f;
-            --accent-color: #ff3344;
-            --accent-glow: rgba(255, 51, 68, 0.4);
-            --text-main: #ffffff;
-            --text-muted: #a0a0b0;
+            --bg-dark: #07080e;
+            --card-dark: #11131e;
+            --fylaufi-red: #ff3b5c;
+            --fylaufi-glow: rgba(255, 59, 92, 0.35);
+            --jodi-blue: #00e5ff;
+            --jodi-glow: rgba(0, 229, 255, 0.35);
+            --text-light: #f3f4f6;
+            --text-gray: #9ca3af;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
 
-        /* Header / Navbar */
-        header {
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222538;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--fylaufi-red);
+        }
+
+        /* Navigation */
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 5%;
-            position: absolute;
+            padding: 1.5rem 5%;
+            position: fixed;
             width: 100%;
-            z-index: 100;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 8, 14, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--text-main);
+            letter-spacing: 1px;
         }
 
-        .logo span {
-            color: var(--accent-color);
+        .logo span.red { color: var(--fylaufi-red); }
+        .logo span.amp { color: #fff; padding: 0 4px; }
+        .logo span.blue { color: var(--jodi-blue); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
         }
 
         /* Hero Section */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 1rem;
+            padding: 8rem 2rem 4rem 2rem;
             position: relative;
-            background: radial-gradient(circle at center, rgba(255, 51, 68, 0.1) 0%, transparent 70%);
+            background: 
+                radial-gradient(circle at 25% 30%, rgba(255, 59, 92, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 75% 70%, rgba(0, 229, 255, 0.08) 0%, transparent 50%);
         }
 
-        .warning-tag {
-            background: rgba(255, 51, 68, 0.1);
-            border: 1px solid var(--accent-color);
-            color: var(--accent-color);
-            padding: 0.5rem 1.5rem;
+        .match-badge {
+            background: linear-gradient(90deg, rgba(255,59,92,0.15) 0%, rgba(0,229,255,0.15) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1.8rem;
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            text-transform: uppercase;
             letter-spacing: 2px;
+            text-transform: uppercase;
             margin-bottom: 2rem;
-            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .match-badge i {
+            color: var(--fylaufi-red);
+            animation: beat 1s infinite alternate;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            line-height: 1.2;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
             margin-bottom: 1.5rem;
-            letter-spacing: -1px;
+            letter-spacing: -2px;
         }
 
-        .hero h1 span {
-            color: var(--accent-color);
-            text-shadow: 0 0 20px var(--accent-glow);
+        .hero h1 span.fylaufi {
+            color: var(--fylaufi-red);
+            text-shadow: 0 0 30px var(--fylaufi-glow);
+        }
+
+        .hero h1 span.jodi {
+            color: var(--jodi-blue);
+            text-shadow: 0 0 30px var(--jodi-glow);
         }
 
         .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 2.5rem;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-gray);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .btn {
-            background: var(--accent-color);
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 8px;
+            padding: 0.9rem 2.2rem;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px var(--accent-glow);
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .btn:hover {
+        .btn-primary {
+            background: var(--fylaufi-red);
+            color: white;
+            box-shadow: 0 4px 20px var(--fylaufi-glow);
+        }
+
+        .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(255, 51, 68, 0.6);
+            box-shadow: 0 8px 30px rgba(255, 59, 92, 0.6);
         }
 
-        /* Main Content Section */
-        .container {
-            max-width: 1100px;
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Profiles Section */
+        .profiles-section {
+            padding: 6rem 5%;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 5rem 2rem;
         }
 
-        .section-title {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 3rem;
+        .section-header {
             text-align: center;
-            position: relative;
+            margin-bottom: 5rem;
         }
 
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 4px;
-            background: var(--accent-color);
-            margin: 10px auto 0;
-            border-radius: 2px;
-        }
-
-        /* Grid Layout untuk Karakteristik */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 2.5rem;
-            border-radius: 16px;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 51, 68, 0.3);
-        }
-
-        .card-icon {
+        .section-header h2 {
             font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-        }
-
-        .card h3 {
-            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
             margin-bottom: 1rem;
         }
 
-        .card p {
-            color: var(--text-muted);
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+        .profile-card {
+            background: var(--card-dark);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        /* Fylaufi Card Accent */
+        .profile-card.fylaufi-card {
+            border: 1px solid rgba(255, 59, 92, 0.1);
+        }
+        .profile-card.fylaufi-card::before {
+            background: linear-gradient(90deg, var(--fylaufi-red), #ff768a);
+        }
+        .profile-card.fylaufi-card:hover {
+            box-shadow: 0 10px 40px rgba(255, 59, 92, 0.1);
+            border-color: rgba(255, 59, 92, 0.3);
+        }
+
+        /* Jodi Card Accent */
+        .profile-card.jodi-card {
+            border: 1px solid rgba(0, 229, 255, 0.1);
+        }
+        .profile-card.jodi-card::before {
+            background: linear-gradient(90deg, var(--jodi-blue), #80f1ff);
+        }
+        .profile-card.jodi-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 229, 255, 0.1);
+            border-color: rgba(0, 229, 255, 0.3);
+        }
+
+        .profile-badge {
+            align-self: flex-start;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .fylaufi-card .profile-badge {
+            background: rgba(255, 59, 92, 0.1);
+            color: var(--fylaufi-red);
+        }
+
+        .jodi-card .profile-badge {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--jodi-blue);
+        }
+
+        .profile-details h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-details h4 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .profile-details p {
+            color: var(--text-gray);
+            line-height: 1.7;
             font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .trait-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+        }
+
+        .trait-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .fylaufi-card .trait-item i { color: var(--fylaufi-red); }
+        .jodi-card .trait-item i { color: var(--jodi-blue); }
+
+        /* Simulator Section (Interactive Feature) */
+        .simulator-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #0d0f1a 50%, var(--bg-dark) 100%);
+            padding: 8rem 5%;
+        }
+
+        .sim-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-dark);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .sim-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .sim-header h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .sim-header p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Anger Meter */
+        .anger-meter-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .meter-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        #anger-status-text {
+            color: var(--fylaufi-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .meter-bg {
+            height: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 85%; /* Initial Anger Level */
+            background: linear-gradient(90deg, #ffd000 0%, var(--fylaufi-red) 100%);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px var(--fylaufi-glow);
+        }
+
+        /* Avatar Display */
+        .avatar-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .character-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .avatar-fylaufi {
+            background: rgba(255, 59, 92, 0.1);
+            border: 3px solid var(--fylaufi-red);
+            box-shadow: 0 0 20px var(--fylaufi-glow);
+        }
+
+        .avatar-jodi {
+            background: rgba(0, 229, 255, 0.1);
+            border: 3px solid var(--jodi-blue);
+            box-shadow: 0 0 20px var(--jodi-glow);
+        }
+
+        .avatar-vs {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--text-gray);
+        }
+
+        /* Action Buttons */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 1.2rem 1rem;
+            border-radius: 16px;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .action-btn i {
+            font-size: 1.5rem;
+            color: var(--jodi-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 229, 255, 0.05);
+            border-color: rgba(0, 229, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 229, 255, 0.05);
+        }
+
+        .action-btn:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Log / Toast Response */
+        .log-box {
+            margin-top: 2.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #log-text {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+
+        /* Relationship Stats */
+        .stats-section {
+            padding: 6rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-dark);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h5 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card.stat-fylaufi h5 {
+            color: var(--fylaufi-red);
+            text-shadow: 0 0 15px var(--fylaufi-glow);
+        }
+
+        .stat-card.stat-jodi h5 {
+            color: var(--jodi-blue);
+            text-shadow: 0 0 15px var(--jodi-glow);
+        }
+
+        .stat-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         /* Quote Section */
         .quote-section {
-            background: linear-gradient(180deg, transparent, var(--card-bg), transparent);
             text-align: center;
-            padding: 6rem 2rem;
+            padding: 8rem 2rem;
+            background: radial-gradient(circle at center, rgba(0, 229, 255, 0.03) 0%, rgba(255, 59, 92, 0.03) 100%);
+            position: relative;
         }
 
-        .quote-box {
+        .quote-section::before {
+            content: '“';
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12rem;
+            color: rgba(255, 255, 255, 0.02);
+            font-family: 'Playfair Display', serif;
+            line-height: 0;
+        }
+
+        .quote-container {
             max-width: 800px;
             margin: 0 auto;
         }
 
-        .quote-box h2 {
-            font-size: 2.5rem;
+        .quote-container h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
             font-style: italic;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+        }
+
+        .quote-container p {
             font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: var(--text-main);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--jodi-blue);
         }
 
         /* Footer */
         footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            color: var(--text-muted);
-            font-size: 0.85rem;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.85rem;
         }
 
-        /* Animations */
-        @keyframes pulse {
-            0% { opacity: 0.6; }
-            50% { opacity: 1; transform: scale(1.02); }
-            100% { opacity: 0.6; }
+        footer p span {
+            color: var(--fylaufi-red);
         }
 
-        /* Responsive Design */
+        /* Keyframes */
+        @keyframes beat {
+            to { transform: scale(1.15); }
+        }
+
+        /* Responsive Settings */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { font-size: 1rem; }
-            .quote-box h2 { font-size: 1.8rem; }
+            nav { padding: 1.2rem 5%; }
+            .nav-links { display: none; } /* Hide links on mobile for simplicity */
+            .sim-container { padding: 2rem 1.5rem; }
+            .action-grid { grid-template-columns: 1fr 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">FYLAUFI<span>.</span></div>
-    </header>
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">
+            <span class="red">FYLAUFI</span><span class="amp">&</span><span class="blue">JODI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#profil">Duo Profil</a></li>
+            <li><a href="#simulator">Pawang Simulator</a></li>
+            <li><a href="#stats">Statistik</a></li>
+        </ul>
+    </nav>
 
-    <section class="hero">
-        <div class="warning-tag">Peringatan: Tingkat Emosional Tinggi</div>
-        <h1>Fylaufi Putri<br>Charisaria <span>Senggol Bacok.</span></h1>
-        <p>Ekspresif, berani, dan tidak takut menyuarakan apa yang ada di pikirannya. Defenisi nyata dari wanita anggun dengan mode temperamen yang siap meledak kapan saja.</p>
-        <a href="#karakter" class="btn">Kenali Lebih Dekat</a>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="match-badge">
+            <i class="fa-solid fa-heart"></i> Kompatibilitas Sistem: 99.9% Akurat
+        </div>
+        <h1>
+            Ketika <span class="fylaufi">Si Pemarah</span><br>
+            Bertemu <span class="jodi">Sang Penenang</span>
+        </h1>
+        <p>
+            Kisah tentang <strong>Fylaufi Putri Charisaria</strong> yang bersumbu pendek, 
+            dan <strong>Teofilus Jodi Saputra</strong>, kekasih berhati malaikat yang memiliki stok kesabaran tak terbatas. 
+            Duo paling dinamis abad ini.
+        </p>
+        <div class="cta-group">
+            <a href="#simulator" class="btn btn-primary">
+                <i class="fa-solid fa-gamepad"></i> Coba Pawang Simulator
+            </a>
+            <a href="#profil" class="btn btn-secondary">Kenali Mereka</a>
+        </div>
     </section>
 
-    <div class="container" id="karakter">
-        <h2 class="section-title">Panduan Menghadapi Fylaufi</h2>
-        
-        <div class="grid">
-            <div class="card">
-                <div class="card-icon">🔥</div>
-                <h3>Sumbu Pendek</h3>
-                <p>Jangan memancing dengan kata-kata multitafsir atau kelakuan lambat. Fylaufi menghargai efisiensi; jika bertele-tele, bersiaplah menerima respons instan yang membakar.</p>
+    <!-- Profiles Section -->
+    <section class="profiles-section" id="profil">
+        <div class="section-header">
+            <h2>Dua Sisi Koin yang Sama</h2>
+            <p>Saling melengkapi dalam ketidakseimbangan yang sempurna.</p>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Fylaufi Card -->
+            <div class="profile-card fylaufi-card">
+                <div>
+                    <div class="profile-badge">The Firestorm</div>
+                    <div class="profile-details">
+                        <h3>Fylaufi P. C.</h3>
+                        <h4>"Senggol Bacok, tapi Manja"</h4>
+                        <p>
+                            Gadis ekspresif yang tidak pernah memendam apa pun. Jika dia kesal, dunia akan mengetahuinya dalam hitungan detik. Memiliki radar sensitivitas tinggi terhadap kelemotan dan ketidakpekaan.
+                        </p>
+                    </div>
+                </div>
+                <ul class="trait-list">
+                    <li class="trait-item">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Kecepatan marah: 0.2 Detik</span>
+                    </li>
+                    <li class="trait-item">
+                        <i class="fa-solid fa-face-angry"></i>
+                        <span>Mode default: Cemberut Estetik</span>
+                    </li>
+                    <li class="trait-item">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Sifat tersembunyi: Sangat penyayang & perhatian</span>
+                    </li>
+                </ul>
             </div>
 
-            <div class="card">
-                <div class="card-icon">⚡</div>
-                <h3>Mode Mode Savage</h3>
-                <p>Ketika kemarahannya aktif, argumennya logis namun menusuk. Kemampuan bicaranya meningkat 200% lebih cepat dan akurat saat emosi meninggi.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🖤</div>
-                <h3>Cepat Redam</h3>
-                <p>Meskipun terkenal pemarah, hatinya sebenarnya lembut. Kemarahannya seperti badai musim panas: datang dengan gemuruh besar, namun cepat mereda jika diberi ketenangan (atau makanan).</p>
+            <!-- Jodi Card -->
+            <div class="profile-card jodi-card">
+                <div>
+                    <div class="profile-badge">The Great Cooling System</div>
+                    <div class="profile-details">
+                        <h3>Teofilus Jodi S.</h3>
+                        <h4>"Pawang Bersertifikasi Internasional"</h4>
+                        <p>
+                            Lelaki berhati emas yang diciptakan khusus untuk menghadapi badai emosional Fylaufi. Pendengar yang hebat, penyabar tingkat dewa, dan selalu tahu kapan harus memeluk atau memesankan makanan.
+                        </p>
+                    </div>
+                </div>
+                <ul class="trait-list">
+                    <li class="trait-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Level kesabaran: Unlimited / Tak Terhingga</span>
+                    </li>
+                    <li class="trait-item">
+                        <i class="fa-solid fa-smile"></i>
+                        <span>Senyum peredam amarah tersertifikasi</span>
+                    </li>
+                    <li class="trait-item">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Spesialisasi: Detektor kelaparan Fylaufi</span>
+                    </li>
+                </ul>
             </div>
         </div>
-    </div>
+    </section>
 
+    <!-- Simulator Section -->
+    <section class="simulator-section" id="simulator">
+        <div class="sim-container">
+            <div class="sim-header">
+                <h3>Pawang Simulator v1.0</h3>
+                <p>Uji coba taktik Jodi untuk meredakan kemarahan Fylaufi yang sedang berada di puncaknya!</p>
+            </div>
+
+            <div class="avatar-display">
+                <div class="character-avatar avatar-fylaufi" id="fylaufi-avatar">
+                    😠
+                </div>
+                <div class="avatar-vs">&</div>
+                <div class="character-avatar avatar-jodi">
+                    😇
+                </div>
+            </div>
+
+            <div class="anger-meter-box">
+                <div class="meter-labels">
+                    <span>Tingkat Amarah Fylaufi</span>
+                    <span id="anger-status-text">Siap Meledak (85%)</span>
+                </div>
+                <div class="meter-bg">
+                    <div class="meter-fill" id="meter-fill"></div>
+                </div>
+            </div>
+
+            <!-- Jodi's Action Grid -->
+            <div class="action-grid">
+                <button class="action-btn" onclick="calmFylaufi('seblak')">
+                    <i class="fa-solid fa-bowl-food"></i>
+                    <span>Kirim Seblak Level 5</span>
+                </button>
+                <button class="action-btn" onclick="calmFylaufi('setuju')">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                    <span>"Iya sayang, kamu bener"</span>
+                </button>
+                <button class="action-btn" onclick="calmFylaufi('peluk')">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                    <span>Peluk Mendadak</span>
+                </button>
+                <button class="action-btn" onclick="calmFylaufi('denger')">
+                    <i class="fa-solid fa-ear-listen"></i>
+                    <span>Dengerin Gibah</span>
+                </button>
+            </div>
+
+            <div class="log-box">
+                <p id="log-text">Pilih tindakan penyelamatan yang biasa dilakukan Jodi di atas!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" id="stats">
+        <div class="stats-grid">
+            <div class="stat-card stat-fylaufi">
+                <h5 id="angry-counter">247+</h5>
+                <p>Ngambek per Bulan</p>
+            </div>
+            <div class="stat-card stat-jodi">
+                <h5>100%</h5>
+                <p>Tingkat Keberhasilan Jodi</p>
+            </div>
+            <div class="stat-card">
+                <h5>0</h5>
+                <p>Hari Tanpa Rasa Sayang</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
     <section class="quote-section">
-        <div class="quote-box">
-            <h2>"Aku gak marah, aku cuma ngomongnya emang pakai nada intonasi tinggi!"</h2>
-            <p style="color: var(--accent-color); font-weight: 600; letter-spacing: 1px;">— Fylaufi Putri Charisaria</p>
+        <div class="quote-container">
+            <h3>"Dia yang berisik seperti badai petir, dan aku yang bertugas menjadi payung paling kokoh untuk melindunginya."</h3>
+            <p>— Teofilus Jodi Saputra</p>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 The Fylaufi Experience. Dibuat dengan penuh kehati-hatian agar tidak memicu amarah.</p>
+        <p>Dibuat dengan penuh rasa damai untuk hubungan Fylaufi <span>❤️</span> Jodi agar awet sampai pelaminan.</p>
     </footer>
 
+    <!-- Interactive JS Logic -->
+    <script>
+        let angerLevel = 85;
+        const avatarEmojis = {
+            very_angry: '🤬',
+            angry: '😠',
+            neutral: '😐',
+            happy: '🥰',
+            cute_cat: '🐱'
+        };
+
+        function calmFylaufi(action) {
+            const meter = document.getElementById('meter-fill');
+            const statusText = document.getElementById('anger-status-text');
+            const logText = document.getElementById('log-text');
+            const avatar = document.getElementById('fylaufi-avatar');
+            
+            if (angerLevel <= 0) {
+                // If already pacified, reset
+                angerLevel = 85;
+                meter.style.width = '85%';
+                statusText.innerText = 'Siap Meledak (85%)';
+                statusText.style.color = 'var(--fylaufi-red)';
+                avatar.innerText = avatarEmojis.angry;
+                logText.innerText = 'Fylaufi kembali bad mood! Cepat redam amarahnya lagi!';
+                return;
+            }
+
+            let reduction = 0;
+            let logMsg = '';
+
+            switch(action) {
+                case 'seblak':
+                    reduction = 25;
+                    logMsg = 'Jodi mengirimkan Seblak hangat lengkap dengan ceker. Fylaufi mulai sibuk mengunyah dan lupa kenapa dia marah tadi.';
+                    break;
+                case 'setuju':
+                    reduction = 30;
+                    logMsg = 'Jodi berkata: "Iya sayang, kamu selalu benar, aku yang salah." Pertahanan ego Fylaufi langsung runtuh seketika!';
+                    break;
+                case 'peluk':
+                    reduction = 20;
+                    logMsg = 'Jodi memberikan pelukan hangat dari belakang tanpa banyak bicara. Hormon stres Fylaufi menurun drastis.';
+                    break;
+                case 'denger':
+                    reduction = 25;
+                    logMsg = 'Jodi mendengarkan curhatan Fylaufi tentang temannya yang menyebalkan sambil mengangguk setuju. Fylaufi merasa didukung penuh.';
+                    break;
+            }
+
+            angerLevel -= reduction;
+            if (angerLevel < 0) angerLevel = 0;
+
+            // Update UI
+            meter.style.width = angerLevel + '%';
+            
+            // Adjust States based on anger level
+            if (angerLevel > 60) {
+                statusText.innerText = 'Sangat Murka (' + angerLevel + '%)';
+                statusText.style.color = 'var(--fylaufi-red)';
+                avatar.innerText = avatarEmojis.very_angry;
+            } else if (angerLevel > 30) {
+                statusText.innerText = 'Mulai Jinak (' + angerLevel + '%)';
+                statusText.style.color = '#ffa500';
+                avatar.innerText = avatarEmojis.neutral;
+            } else if (angerLevel > 0) {
+                statusText.innerText = 'Senang & Tenang (' + angerLevel + '%)';
+                statusText.style.color = '#00ffcc';
+                avatar.innerText = avatarEmojis.happy;
+            } else {
+                statusText.innerText = 'Mode Kucing Lucu (0%)';
+                statusText.style.color = 'var(--jodi-blue)';
+                avatar.innerText = avatarEmojis.cute_cat;
+                logMsg = 'Selamat! Jodi berhasil menjinakkan Fylaufi sepenuhnya hari ini. Klik tombol aksi lagi untuk mengulang simulasi jika dia ngambek lagi!';
+            }
+
+            logText.innerText = logMsg;
+            
+            // Trigger random count up on angry counter just for fun
+            const counter = document.getElementById('angry-counter');
+            let currentCount = parseInt(counter.innerText);
+            counter.innerText = (currentCount + 1) + '+';
+        }
+    </script>
 </body>
 </html>
